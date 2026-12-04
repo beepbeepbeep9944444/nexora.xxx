@@ -36,6 +36,7 @@
   :root:not([data-theme]) .theme-btn .moon { display: block; }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--fg); font: 14px/1.4 var(--font); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
@@ -167,6 +168,50 @@ img { max-width: 100%; display: block; }
 .foot { border-top: 1px solid var(--line); }
 .foot-inner { max-width: 1440px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted);
   padding: 20px max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px)); }
+
+/* tags on cards */
+.card .tags { position: absolute; left: 8px; bottom: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.card .tags .tag { position: static; }
+.card .tag.match { background: var(--fg); color: var(--bg); }
+.card .tag.cheap { background: var(--ok); color: #fff; }
+.card .tag.qc { border: 1px solid var(--fg); }
+
+/* camera search */
+.cam-btn { width: 30px; height: 30px; display: grid; place-items: center; flex: none; margin-right: -6px; }
+.cam-btn svg, .photo-search svg, .vs-drop svg { width: 20px; height: 20px; fill: none; stroke: var(--fg); stroke-width: 1.8; stroke-linejoin: round; }
+.cam-btn:hover svg { stroke-width: 2.4; }
+.photo-search { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; background: var(--bg); color: var(--fg);
+  font-size: 12px; font-weight: 600; padding: 6px 10px; border: 1px solid var(--line); }
+.photo-search svg { width: 16px; height: 16px; }
+.photo-search:hover { border-color: var(--fg); }
+.vs-dialog { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .55); display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.vs-box { background: var(--bg); color: var(--fg); width: min(520px, 100%); padding: 22px; display: grid; gap: 14px; border: 1px solid var(--line); }
+.vs-box-head { display: flex; justify-content: space-between; align-items: center; }
+.vs-box-head h2 { margin: 0; font-size: 18px; }
+.vs-box-head button { font-size: 26px; line-height: 1; width: 32px; height: 32px; }
+.vs-drop { border: 1.5px dashed var(--check); padding: 34px 18px; display: grid; justify-items: center; gap: 8px; text-align: center; cursor: pointer; }
+.vs-drop svg { width: 34px; height: 34px; }
+.vs-drop span { color: var(--muted); font-size: 13px; max-width: 40ch; }
+.vs-drop.over, .vs-drop:hover { border-color: var(--fg); background: var(--soft); }
+.vs-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.vs-drop:focus-within { outline: 2px solid var(--fg); outline-offset: 2px; }
+.vs-note { margin: 0; font-size: 12px; color: var(--muted); }
+.feed.visual { grid-template-columns: minmax(0, 1fr); }
+.vs-head { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+.vs-head h1 { font-size: 22px; margin: 0 0 4px; }
+.vs-head p { margin: 0; color: var(--muted); max-width: 70ch; }
+.vs-head > div { flex: 1; min-width: 220px; }
+.vs-head select { border: 1px solid var(--line); padding: 8px 10px; font: inherit; font-size: 13px; background: var(--bg); color: var(--fg); }
+.vs-q { width: 84px; height: 105px; object-fit: cover; background: var(--photo); flex: none; }
+
+/* QC strip and look-alikes */
+.related h3 small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+.qc-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.qc-ph { flex: none; width: 140px; aspect-ratio: 4 / 5; background: var(--photo); border: 1px solid transparent; overflow: hidden; }
+.qc-ph:hover { border-color: var(--fg); }
+.qc-ph img { width: 100%; height: 100%; object-fit: cover; }
+.empty-sm { color: var(--muted); font-size: 13px; padding: 8px 0 4px; }
 
 @media (max-width: 1180px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) {

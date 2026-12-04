@@ -22,6 +22,9 @@
     <form class="search" id="searchForm" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Search for anything" autocomplete="off">
+      <button class="cam-btn" id="camBtn" type="button" aria-label="Search by photo" title="Search by photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      </button>
     </form>
     <nav class="top-links">
       <a href="#sheets">Sheets</a>
@@ -38,6 +41,22 @@
 </header>
 
 <main id="app"></main>
+
+<div class="vs-dialog" id="vsDialog" hidden>
+  <div class="vs-box" role="dialog" aria-modal="true" aria-labelledby="vsTitle">
+    <div class="vs-box-head">
+      <h2 id="vsTitle">Search by photo</h2>
+      <button id="vsClose" type="button" aria-label="Close">×</button>
+    </div>
+    <label class="vs-drop" id="vsDrop" for="vsFile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      <strong>Drop a photo here, or click to upload</strong>
+      <span>A QC pic, a screenshot of a fit, a product photo. You can also paste an image anywhere on the site.</span>
+      <input type="file" id="vsFile" accept="image/*">
+    </label>
+    <p class="vs-note">Matching runs in your browser. The first search downloads the image model (about 90 MB), so it takes a moment.</p>
+  </div>
+</div>
 
 <footer class="foot">
   <div class="foot-inner">
